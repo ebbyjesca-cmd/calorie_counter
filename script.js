@@ -6,3 +6,23 @@ const totalCaloriesDisplay = document.getElementById("totalCalories");
 const resetBtn = document.getElementById("resetBtn");
 
 let foods = JSON.parse(localStorage.getItem("foods")) || [];
+
+function renderFoods(){
+    foodList.innerHTML = "";
+
+    let total = 0;
+    foods.forEach((food, index) =>{
+        total += food.calories;
+
+        const li = document.createElement("li");
+        li.className = "flex justify-between bg-gray-200 p-2 rounded";
+
+        li.innerHTML = `<span>${food.name} - ${food.calories} cal</span>
+                        <button data-index="${index}" class="deleteBtn text-red-500">x</button>`;
+        foodList.appendChild(li);
+
+    });
+    totalCaloriesDisplay.textContent = total;
+    localStorage.setItem("foods", JSON.stringify(foods));
+}
+
