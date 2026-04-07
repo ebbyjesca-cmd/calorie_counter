@@ -26,3 +26,19 @@ function renderFoods(){
     localStorage.setItem("foods", JSON.stringify(foods));
 }
 
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = foodNameInput.value.trim();
+    const calories = parseInt(caloriesInput.value);
+
+    if (!name || isNaN(calories)) return;
+
+    foods.push({name, calories});
+
+    foodNameInput.value = "";
+    caloriesInput.value = "";
+
+    renderFoods();
+
+});
