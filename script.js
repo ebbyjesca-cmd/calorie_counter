@@ -42,3 +42,11 @@ form.addEventListener("submit", function (e) {
     renderFoods();
 
 });
+
+foodList.addEventListener("click", function (e){
+    if(e.target.classList.contains("deleteBtn")){
+        const index = e.target.getAttribute("data-index");
+        foods.splice(index, 1);
+        renderFoods();
+    }
+});
