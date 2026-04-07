@@ -50,3 +50,10 @@ foodList.addEventListener("click", function (e){
         renderFoods();
     }
 });
+
+resetBtn.addEventListener("click", function (){
+    foods = [];
+    renderFoods();
+});
+
+renderFoods();
